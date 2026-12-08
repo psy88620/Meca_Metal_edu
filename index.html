@@ -63,7 +63,7 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
 
 /* 표제란 */
 .hero .wrap+.wrap{display:block}
-.block{margin-top:48px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.4fr;border:1.5px solid var(--ink);background:var(--sheet)}
+.block{margin-top:48px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;border:1.5px solid var(--ink);background:var(--sheet)}
 .block>div{padding:12px 16px;border-left:1px solid var(--ink);min-width:0}
 .block>div:first-child{border-left:0}
 .block dt{font-size:12.5px;color:var(--sub)}
@@ -115,15 +115,6 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
 .empty p{margin:8px 0 20px;color:var(--sub)}
 .empty button{height:44px;padding:0 18px;border:1px solid var(--ink);background:none;border-radius:4px;font:700 15px var(--sans);cursor:pointer}
 
-/* 만든 사람 */
-.about{padding:88px 0 72px}
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;border-top:1.5px solid var(--ink);padding-top:36px}
-.about h2{font-size:26px}
-.about .who{margin:12px 0 0;color:var(--sub)}
-.about .text p{margin:0 0 14px;font-size:17px;max-width:36em}
-.about .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.about .links a{display:inline-flex;align-items:center;height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:4px;text-decoration:none;font-weight:700;font-size:15px;transition:background .15s,color .15s}
-.about .links a:hover{background:var(--ink);color:#fff}
 .foot{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--sub);font-size:13.5px}
 .foot .wrap{display:flex;justify-content:space-between;gap:10px 28px;flex-wrap:wrap}
 .foot p{margin:0}
@@ -132,11 +123,10 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
  .hero .wrap{grid-template-columns:minmax(0,1fr)}
  .draw{max-width:560px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .block{grid-template-columns:1fr 1fr 1fr}
- .block>div:nth-child(4){border-left:0}
- .block>div:nth-child(n+4){border-top:1px solid var(--ink)}
- .block>div:last-child{grid-column:span 2}
- .about .wrap{grid-template-columns:minmax(0,1fr);gap:20px}
+ .block{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .block>div:first-child{grid-column:1/-1}
+ .block>div+div{border-top:1px solid var(--ink)}
+ .block>div:nth-child(2){border-left:0}
 }
 @media (max-width:600px){
  .wrap{padding:0 18px}
@@ -144,19 +134,13 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
  .brand span{display:none}
  .hero{padding-top:32px}
  .go{width:100%;justify-content:center}
- .block{grid-template-columns:1fr 1fr}
- .block>div{border-left:0;border-top:1px solid var(--ink)}
- .block>div:nth-child(even){border-left:1px solid var(--ink)}
- .block>div:first-child{grid-column:span 2;border-top:0}
- .block>div:first-child+div{border-left:0}
- .block>div:last-child{grid-column:span 2;border-left:0}
  .grid{grid-template-columns:minmax(0,1fr);gap:30px}
  .group-head{grid-template-columns:1fr auto}
  .group-head p{grid-column:1/-1;grid-row:2}
  .fields{margin-left:-18px;margin-right:-18px;padding:0 6px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.top,.find,.fields,.links{display:none}.item{break-inside:avoid}}
+@media print{.top,.find,.fields{display:none}.item{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -169,7 +153,6 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
   </a>
   <nav aria-label="페이지 안 이동">
    <a href="#works">자료 목록</a>
-   <a href="#about">만든 사람</a>
   </nav>
  </div>
 </header>
@@ -192,7 +175,6 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
     <div><dt>실험 자료</dt><dd><span id="n-total">62</span>개</dd></div>
     <div><dt>분야</dt><dd><span id="n-fields">11</span>개</dd></div>
     <div><dt>실행</dt><dd>인터넷 없이</dd></div>
-    <div><dt>작성</dt><dd>박승엽, 기계금속 교사</dd></div>
    </dl>
   </div>
  </section>
@@ -218,27 +200,11 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
 <noscript><div class="wrap"><p>JavaScript를 켜면 검색과 분야별 탐색을 사용할 수 있습니다.</p><ul><li><a href="렌치 토크 체험.html">렌치 토크 체험</a></li><li><a href="시소 평형 실험.html">시소 평형 실험</a></li><li><a href="힘의 합성과 분해.html">힘의 합성 분해</a></li><li><a href="줄에 걸리는 장력.html">줄에 걸리는 장력</a></li><li><a href="트러스 부재력.html">트러스 부재력</a></li><li><a href="경사면 마찰 실험.html">경사면 마찰 실험</a></li><li><a href="외팔보 처짐 실험실.html">외팔보 처짐 실험실</a></li><li><a href="전단력 굽힘모멘트 선도.html">전단력 굽힘모멘트 선도</a></li><li><a href="인장시험 응력변형률 선도.html">인장시험 응력변형률 선도</a></li><li><a href="단면 2차 모멘트 비교.html">단면 2차 모멘트 비교</a></li><li><a href="축의 비틀림.html">축의 비틀림</a></li><li><a href="기둥의 좌굴.html">기둥의 좌굴</a></li><li><a href="응력 집중.html">응력 집중</a></li><li><a href="모어 원.html">모어 원</a></li><li><a href="압력 용기의 후프 응력.html">압력 용기의 후프 응력</a></li><li><a href="절삭속도 회전수 계산기.html">절삭속도 회전수 계산기</a></li><li><a href="포물선 운동 표적 맞히기.html">포물선 운동 표적 맞히기</a></li><li><a href="원운동과 구심력.html">원운동과 구심력</a></li><li><a href="스프링 질량 진동.html">스프링 질량 진동</a></li><li><a href="에너지 보존 트랙.html">에너지 보존 트랙</a></li><li><a href="크랭크 슬라이더.html">크랭크 슬라이더</a></li><li><a href="충돌과 반발계수.html">충돌과 반발계수</a></li><li><a href="관성 모멘트와 플라이휠.html">관성 모멘트와 플라이휠</a></li><li><a href="파스칼 유압잭.html">파스칼 유압잭</a></li><li><a href="베르누이 관 흐름.html">베르누이 관 흐름</a></li><li><a href="부력 실험실.html">부력 실험실</a></li><li><a href="층류와 난류.html">층류와 난류</a></li><li><a href="펌프 운전점.html">펌프 운전점</a></li><li><a href="토리첼리 유출.html">토리첼리 유출</a></li><li><a href="양력과 항력.html">양력과 항력</a></li><li><a href="열팽창 측정 오차.html">열팽창 측정 오차</a></li><li><a href="기체 상자.html">기체 상자</a></li><li><a href="열기관 사이클.html">열기관 사이클</a></li><li><a href="열전도.html">열전도 실험</a></li><li><a href="대류 냉각과 냉각 핀.html">대류 냉각과 냉각 핀</a></li><li><a href="열교환기 병류와 대향류.html">열교환기 병류와 대향류</a></li><li><a href="공조냉동 선도 실습실_v1.html">공조냉동 선도 실습실 v1</a></li><li><a href="공조냉동 선도 실습실_v2.html">공조냉동 선도 실습실 v2 · THERMO LAB</a></li><li><a href="기어 물림과 기어비.html">기어 물림과 기어비</a></li><li><a href="캠과 종동절 선도.html">캠과 종동절 선도</a></li><li><a href="4절 링크 기구.html">4절 링크 기구</a></li><li><a href="벨트 전동과 장력.html">벨트 전동과 장력</a></li><li><a href="도르래와 활차.html">도르래와 활차</a></li><li><a href="볼트 체결과 축력.html">볼트 체결과 축력</a></li><li><a href="구름 베어링 수명.html">구름 베어링 수명</a></li><li><a href="자동화설비 PLC 래더 실습기.html">PLC 래더 실습기</a></li><li><a href="버니어 캘리퍼스와 마이크로미터 읽기.html">버니어 캘리퍼스·마이크로미터</a></li><li><a href="공차와 끼워맞춤.html">공차와 끼워맞춤</a></li><li><a href="Fe–C 상태도와 열처리.html">Fe–C 상태도와 열처리</a></li><li><a href="불꽃 시험실.html">불꽃 시험실</a></li><li><a href="경도 시험.html">경도 시험</a></li><li><a href="샤르피 충격 시험.html">샤르피 충격 시험</a></li><li><a href="피로와 S–N 곡선.html">피로와 S–N 곡선</a></li><li><a href="금속의 응고와 주조 조직.html">금속의 응고와 주조 조직</a></li><li><a href="부식과 갈바닉 부식.html">부식과 갈바닉 부식</a></li><li><a href="크리프와 고온 수명.html">크리프와 고온 수명</a></li><li><a href="금속재료, 열처리_TTT_CCT.html">금속재료·열처리 TTT·CCT</a></li><li><a href="철강 일관제철 공정도.html">철강 일관제철 공정도</a></li><li><a href="절삭 이론과 공구 수명.html">절삭 이론</a></li><li><a href="소성 가공 압연과 인발.html">소성 가공 (압연·인발)</a></li><li><a href="용접 시뮬레이터.html">용접 시뮬레이터</a></li><li><a href="컴활생산 CNC 경로 시뮬레이터.html">CNC 경로 시뮬레이터</a></li><li><a href="안전 기계 작업장 사고지도.html">기계 작업장 사고지도</a></li></ul></div></noscript>
  </section>
 
- <section class="about" id="about" aria-labelledby="about-title">
-  <div class="wrap">
-   <div>
-    <h2 id="about-title">만든 사람</h2>
-    <p class="who">박승엽<br>기계 계열 마이스터고등학교 기계금속 교사</p>
-   </div>
-   <div class="text">
-    <p>CNC 선반, 머시닝센터, PLC 제어를 가르칩니다. 교과서 그림만으로는 잘 와닿지 않는 원리를 학생이 직접 값을 바꿔 가며 확인할 수 있도록, 수업에 쓰는 자료를 하나씩 만들어 이곳에 모으고 있습니다.</p>
-    <p>계산이 틀린 곳을 찾았거나 필요한 실험이 있으면 GitHub에 남겨 주세요. 다음 수업 전에 고칩니다.</p>
-    <div class="links">
-     <a href="https://github.com/psy88620/Meca_Metal_edu/issues" target="_blank" rel="noopener">오류·요청 남기기</a>
-     <a href="https://github.com/psy88620/Meca_Metal_edu" target="_blank" rel="noopener">저장소 보기</a>
-    </div>
-   </div>
-  </div>
- </section>
 </main>
 
 <footer class="foot">
  <div class="wrap">
-  <p>기계·금속 교수학습자료, 박승엽</p>
+  <p>기계·금속 교수학습자료</p>
   <p>실험과 계산은 인터넷 없이 실행됩니다. 글꼴 IBM Plex (SIL OFL 1.1)</p>
  </div>
 </footer>
