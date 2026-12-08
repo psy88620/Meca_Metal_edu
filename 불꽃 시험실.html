@@ -250,6 +250,8 @@ body.mm-page{margin:0;padding:0 24px 24px;background:var(--mm-bg);color:var(--mm
 .stage{position:relative;aspect-ratio:16/10;background:#0b0c0d;border-radius:8px;overflow:hidden;touch-action:none;user-select:none}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage .tag{position:absolute;left:12px;bottom:10px;font-size:13px;color:#d8d4cc;background:rgba(0,0,0,.55);padding:3px 9px;border-radius:4px}
+.aicap{margin:6px 0 0;font-size:12px;color:var(--muted)}
+.reveal .aicap{grid-column:2;font-size:12px;color:var(--muted)}
 .grindbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .grindbar .btn.primary{min-width:180px}
 .grindbar small{color:var(--muted);font-size:13px}
@@ -280,6 +282,7 @@ body.mm-page{margin:0;padding:0 24px 24px;background:var(--mm-bg);color:var(--mm
       <h2 id="t-stage">벤치 그라인더</h2>
       <p class="sub">버튼을 누르고 있는 동안 계속 갈립니다. 짧게 여러 번 눌러 불꽃 끝을 자세히 보세요.</p>
       <div class="stage" id="stage"><canvas id="cv"></canvas><div class="tag" id="stageTag">그라인더 대기 중</div></div>
+      <p class="aicap">그라인더 배경 사진 · AI 생성 이미지(분위기 참고용)</p>
       <div class="grindbar">
         <button class="btn primary" id="grind" type="button">누르는 동안 갈기</button>
         <small>스페이스 키로도 갈 수 있습니다.</small>
@@ -394,7 +397,7 @@ $('gPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   $('gScore').textContent='맞힌 수 '+score[0]+' / '+score[1];b.setAttribute('aria-pressed','true');
   $('gPick').querySelectorAll('button').forEach(x=>x.disabled=true);
   const r=$('reveal');r.hidden=false;
-  r.innerHTML=`<img src="img/spark/${p[1]}.webp" alt=""><p class="res"><span class="pill ${ok?'ok':'bad'}">${ok?'맞았습니다':'아닙니다'}</span> ${p[0]}, <b>${c.name}</b></p><p>${c.why}</p>
+  r.innerHTML=`<img src="img/spark/${p[1]}.webp" alt=""><p class="res"><span class="pill ${ok?'ok':'bad'}">${ok?'맞았습니다':'아닙니다'}</span> ${p[0]}, <b>${c.name}</b></p><p>${c.why}</p><p class="aicap">고철 사진 · AI 생성 이미지(분위기 참고용)</p>
    <dl class="facts"><dt>탄소량</dt><dd>${c.c}</dd><dt>쓰이는 곳</dt><dd>${c.use}</dd><dt>불꽃</dt><dd>길이 ${c.len}, ${c.col}, 끝 갈라짐 ${c.br}</dd></dl>`;
   $('gNext').hidden=false;$('gNext').focus();spark.draw();});
 $('gNext').addEventListener('click',next);
