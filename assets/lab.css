@@ -1,0 +1,85 @@
+/* 기계·금속 교수학습자료 — 실험 페이지 공통 테마 (index.html과 같은 색·글꼴)
+   각 페이지 끝에서 불러와 기존 mm-design-system 값을 덮어쓴다. */
+html:root[data-theme]{
+ --mm-bg:#f2f3f1;--mm-surface:#fff;--mm-ink:#1b2430;--mm-muted:#5b6571;--mm-line:#d3d8dd;--mm-blue:#1f3f6e;--mm-soft:#e6ebf2;--mm-signal:#f2b705;
+ --bg:var(--mm-bg)!important;--panel:#fff!important;--panel2:#f5f6f6!important;--surface:#fff!important;--sunk:#f5f6f6!important;
+ --fg:var(--mm-ink)!important;--ink:var(--mm-ink)!important;--muted:var(--mm-muted)!important;--line:var(--mm-line)!important;--rule:var(--mm-line)!important;
+ --accent:var(--mm-blue)!important;--on-accent:#fff!important;--accent-ink:#fff!important;--accent-soft:var(--mm-soft)!important;--tint:var(--mm-soft)!important;
+ --font-body:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif!important;
+ --font-display:var(--font-body)!important;--font-ui:var(--font-body)!important;--sans:var(--font-body)!important;--display:var(--font-body)!important;
+ --f-body:var(--font-body)!important;--f-display:var(--font-body)!important;
+ --font-mono:"IBM Plex Mono",Consolas,monospace!important;--mono:var(--font-mono)!important;--f-mono:var(--font-mono)!important;
+}
+body{font-family:var(--font-body);word-break:keep-all}
+body.mm-page{background:var(--mm-bg)}
+.mm-page :focus-visible{outline:2px solid var(--mm-blue)!important;outline-offset:3px}
+
+/* 제목 */
+.mm-page h1{font-weight:700;letter-spacing:-.03em}
+.mm-page h1 small,.mm-page .kicker,.mm-page .eyebrow{color:var(--mm-muted);letter-spacing:0;text-transform:none;font-weight:400}
+.mm-page h2{font-weight:700;letter-spacing:-.02em}
+
+/* 머리줄: 도면 표제란처럼 굵은 선 하나 */
+.mm-page .mm-chrome{position:sticky;top:0;z-index:40;min-height:58px!important;padding:8px 30px;background:var(--mm-bg);border-bottom:1.5px solid var(--mm-ink);box-shadow:none}
+.mm-page .mm-brand{font:700 15px/1.3 var(--font-body);letter-spacing:-.01em}
+.mm-page .mm-brand small{font:400 11.5px/1.5 var(--font-body);letter-spacing:0;color:var(--mm-muted)}
+.mm-page .mm-mark{width:24px;height:24px;border-radius:0;background:none;border:2px solid var(--mm-blue);font-size:0;position:relative}
+.mm-page .mm-mark::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--mm-blue)}
+.mm-page .mm-author{display:none}
+.mm-page .mm-offline{border:0;background:none;border-radius:0;padding:0;color:var(--mm-muted);font:400 12.5px var(--font-body)}
+.lab-progress{position:absolute;left:0;bottom:-1.5px;height:3px;width:100%;background:var(--mm-signal);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+
+/* 위치 표시·분야 메뉴 */
+.mm-page .mm-breadcrumb{font-size:13px}
+.mm-page .mm-breadcrumb a{color:var(--mm-ink);text-decoration:underline;text-decoration-color:var(--mm-line);text-underline-offset:3px}
+.mm-page .mm-breadcrumb a:hover{text-decoration-color:var(--mm-ink)}
+.mm-page .mm-menu>summary{border-radius:4px;color:var(--mm-ink);background:#fff}
+.mm-page .mm-menu-links{border-radius:4px;box-shadow:0 10px 30px #1b243018}
+.mm-page .mm-menu-links a{border-radius:2px}
+.mm-page .mm-rail{top:82px!important}
+.mm-page .mm-rail-title{letter-spacing:0!important;font-weight:400!important}
+.mm-page .mm-rail a{position:relative;border-radius:0!important;color:var(--mm-muted)}
+.mm-page .mm-rail a:hover{background:none!important;color:var(--mm-ink)!important}
+.mm-page .mm-rail a[aria-current="page"]{background:none!important;color:var(--mm-ink)!important;font-weight:700}
+.mm-page .mm-rail a[aria-current="page"]::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--mm-signal)}
+.mm-page .mm-rail small{font-family:var(--font-mono)!important;color:#8c96a1}
+.mm-page .mm-page-tabs{border-radius:4px}
+.mm-page .mm-page-tabs a:first-child{background:#fff;color:var(--mm-ink);border-bottom-color:var(--mm-signal)}
+.mm-page .mm-page-tabs a:hover{background:var(--mm-soft);color:var(--mm-ink)}
+
+/* 판·카드: 둥근 정도를 줄이고 그림자 대신 선 */
+.mm-page .card{border-radius:6px;box-shadow:none}
+.mm-page :is(.box,.chartcard,.chart-panel,.ladder-wrap,.panel,.detail,.plant){border-radius:6px}
+.mm-page :is(.stat,.metrics>div,.calc){border-radius:4px}
+.mm-page .stat{background:#f5f6f6}
+.mm-page :is(.btn,.seg button,.tabs button,.runbtn,.outline,.exp button){border-radius:4px}
+.mm-page :is(.btn,.seg button,.tabs button,.runbtn,.outline):hover{box-shadow:none}
+.mm-page details.quiz{border-radius:4px}
+.mm-page .pill{border-radius:3px}
+
+/* 바닥글 */
+.mm-page .mm-footer{border-top:1.5px solid var(--mm-ink);font-size:13px}
+.mm-page .mm-footer strong{font-weight:700}
+.mm-page .mm-pager a{border-radius:4px;color:var(--mm-ink);transition:background .15s,color .15s}
+.mm-page .mm-pager a:hover{background:var(--mm-ink);color:#fff;border-color:var(--mm-ink)}
+
+/* 목록 연결이 없던 페이지에 붙이는 머리줄 */
+.lab-bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;background:#f2f3f1;border-bottom:1.5px solid #1b2430;font:400 14px/1.4 "IBM Plex Sans KR","Malgun Gothic",sans-serif;color:#1b2430}
+.lab-bar a{color:inherit;text-decoration:none;font-weight:700}
+.lab-bar a:hover{text-decoration:underline;text-underline-offset:3px}
+.lab-bar span{color:#5b6571}
+
+@media(max-width:600px){.mm-page .mm-chrome{padding:8px 12px}}
+@media print{.lab-progress,.lab-bar{display:none}}
+
+/* 도입 사진: 화면을 덮던 큰 사진을 낮은 띠로 줄이고 채도를 낮춘다 */
+.mm-page figure.ai-photo[style*="880px"]{max-width:none!important;margin:8px 0 18px!important;text-align:left!important}
+.mm-page figure.ai-photo[style*="880px"] img{height:clamp(140px,22vw,240px)!important;object-fit:cover;border-radius:4px!important;filter:saturate(.55) contrast(1.03)}
+.mm-page figure.ai-photo figcaption,.mm-page figure.real-photo figcaption{font-size:11.5px!important;color:#8c96a1!important}
+.mm-page figure.ai-photo:not([style*="880px"]) img,.mm-page figure.real-photo img{border-radius:4px!important}
+
+/* Plex Mono가 Consolas보다 넓어 큰 숫자가 끊기던 것 보정 */
+.mm-page .stat .v{overflow-wrap:normal;letter-spacing:-.03em}
+.mm-page .stat.hero .v{font-size:clamp(24px,3.4vw,34px)}
+/* 'σ<sub>x</sub>' 처럼 아래첨자가 든 이름표가 양쪽으로 벌어지던 것 */
+.mm-page .ctl label>sub{margin:0 auto 0 -8px}
