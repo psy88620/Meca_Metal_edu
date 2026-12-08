@@ -10,7 +10,7 @@ html:root[data-theme]{
  --f-body:var(--font-body)!important;--f-display:var(--font-body)!important;
  --font-mono:"IBM Plex Mono",Consolas,monospace!important;--mono:var(--font-mono)!important;--f-mono:var(--font-mono)!important;
 }
-body{font-family:var(--font-body);word-break:keep-all}
+[data-theme] body{font-family:var(--font-body);word-break:keep-all}
 body.mm-page{background:var(--mm-bg)}
 .mm-page :focus-visible{outline:2px solid var(--mm-blue)!important;outline-offset:3px}
 
