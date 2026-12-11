@@ -1,0 +1,546 @@
+<!doctype html><html lang="ko" data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body class="mm-page mm-standard">
+<div class="mm-chrome" role="banner"><a class="mm-brand" href="index.html"><span class="mm-mark" aria-hidden="true">M</span><span>기계·금속 교수학습자료</span></a><div class="mm-chrome-right"><span class="mm-offline">오프라인</span></div></div><div class="mm-rail" role="navigation" aria-label="학습 분야"><div class="mm-rail-title">학습 분야</div><a href="index.html#all" data-mm-topic="all">전체 자료 <small>64</small></a><a href="index.html#statics" data-mm-topic="statics">정역학 <small>6</small></a><a href="index.html#solids" data-mm-topic="solids">고체역학 <small>9</small></a><a href="index.html#dynamics" data-mm-topic="dynamics">동역학 <small>8</small></a><a href="index.html#fluids" data-mm-topic="fluids">유체역학 <small>7</small></a><a href="index.html#thermo" data-mm-topic="thermo">열역학 <small>6</small></a><a href="index.html#hvac" data-mm-topic="hvac" aria-current="page">공조냉동 <small>3</small></a><a href="index.html#machine" data-mm-topic="machine">기계요소 <small>7</small></a><a href="index.html#automation" data-mm-topic="automation">자동화·제어 <small>1</small></a><a href="index.html#material" data-mm-topic="material">재료·측정 <small>12</small></a><a href="index.html#process" data-mm-topic="process">가공·용접 <small>4</small></a><a href="index.html#safety" data-mm-topic="safety">산업안전 <small>1</small></a><div class="mm-rail-foot">조건을 바꾸고 원리를 발견하세요.</div></div><div class="mm-breadcrumb"><a href="index.html">학습 자료</a><span>/</span><a href="index.html#hvac">공조냉동</a><span>/</span>냉동사이클 흐름 실습실</div><details class="mm-menu"><summary>다른 분야 찾아보기</summary><div class="mm-menu-links"><a href="index.html#all" data-mm-topic="all">전체 자료 <small>64</small></a><a href="index.html#statics" data-mm-topic="statics">정역학 <small>6</small></a><a href="index.html#solids" data-mm-topic="solids">고체역학 <small>9</small></a><a href="index.html#dynamics" data-mm-topic="dynamics">동역학 <small>8</small></a><a href="index.html#fluids" data-mm-topic="fluids">유체역학 <small>7</small></a><a href="index.html#thermo" data-mm-topic="thermo">열역학 <small>6</small></a><a href="index.html#hvac" data-mm-topic="hvac" aria-current="page">공조냉동 <small>3</small></a><a href="index.html#machine" data-mm-topic="machine">기계요소 <small>7</small></a><a href="index.html#automation" data-mm-topic="automation">자동화·제어 <small>1</small></a><a href="index.html#material" data-mm-topic="material">재료·측정 <small>12</small></a><a href="index.html#process" data-mm-topic="process">가공·용접 <small>4</small></a><a href="index.html#safety" data-mm-topic="safety">산업안전 <small>1</small></a></div></details>
+<title>냉동사이클 흐름 실습실</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<style>
+/* Layout: 제목 → (무대 + 조작판) 2열 → 보조 카드 → 생각해보기. 폰에서는 1열. */
+:root{
+  --font-display:'Black Han Sans','Noto Sans KR',system-ui,sans-serif;
+  --font-body:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --bg:#edf1f6; --panel:#ffffff; --panel2:#f3f6fb; --fg:#17202e; --muted:#586479; --line:#d5dce7;
+  --accent:#0a66c2; --on-accent:#ffffff; --force:#d83a22; --amber:#b8650a;
+  --good:#14804f; --good-bg:#dff3e8; --warn:#8f5200; --warn-bg:#fdecc8; --bad:#b3261e; --bad-bg:#fbdcd8;
+  --steel:#a9b6c9; --steel2:#6c7b93; --ghost:#7b8798; --tint:#0a66c222;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d131d; --panel:#151e2c; --panel2:#1b2638; --fg:#e8edf5; --muted:#97a4b9; --line:#2a374c;
+    --accent:#6db1ff; --on-accent:#08111f; --force:#ff8a73; --amber:#ffb454;
+    --good:#56d59b; --good-bg:#12362a; --warn:#ffc15c; --warn-bg:#3a2b0c; --bad:#ff8f86; --bad-bg:#3b1815;
+    --steel:#55637a; --steel2:#8796af; --ghost:#8a97ab; --tint:#6db1ff2b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d131d; --panel:#151e2c; --panel2:#1b2638; --fg:#e8edf5; --muted:#97a4b9; --line:#2a374c;
+  --accent:#6db1ff; --on-accent:#08111f; --force:#ff8a73; --amber:#ffb454;
+  --good:#56d59b; --good-bg:#12362a; --warn:#ffc15c; --warn-bg:#3a2b0c; --bad:#ff8f86; --bad-bg:#3b1815;
+  --steel:#55637a; --steel2:#8796af; --ghost:#8a97ab; --tint:#6db1ff2b; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.65;
+  padding-block:22px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:grid;gap:18px}
+.kicker{font:600 12px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,5vw,46px);line-height:1.18;margin:10px 0 8px;text-wrap:balance}
+.lede{color:var(--muted);max-width:64ch;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.grid.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:880px){.grid,.grid.even{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card h2{font-size:16px;margin:0 0 4px;font-weight:700}
+.card .sub{margin:0 0 12px;color:var(--muted);font-size:14px}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.ctl{display:grid;gap:2px;margin-bottom:12px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:500;font-size:14px}
+.ctl output{font:600 15px var(--font-mono);color:var(--accent);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:30px;accent-color:var(--accent);margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.btn,.seg button{font:500 14px var(--font-body);padding:8px 13px;min-height:40px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--fg);cursor:pointer}
+.btn:hover,.seg button:hover{border-color:var(--accent)}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px}
+.stat{background:var(--panel2);border-radius:10px;padding:10px 12px;min-width:0}
+.stat .k{font-size:12px;color:var(--muted);line-height:1.3}
+.stat .v{font:600 clamp(20px,3.2vw,26px)/1.25 var(--font-mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat .v small{font-size:13px;color:var(--muted);font-weight:500;margin-left:3px}
+.stat.hero .v{font-size:clamp(28px,4.6vw,40px);color:var(--accent)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.6}
+.pill.ok{background:var(--good-bg);color:var(--good)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.info{background:var(--tint);color:var(--accent)}
+.formula{font:500 clamp(17px,3.2vw,26px)/1.5 var(--font-mono);margin:6px 0;overflow-wrap:anywhere}
+.hl-a{color:var(--accent);font-weight:700}.hl-f{color:var(--force);font-weight:700}.hl-m{color:var(--amber);font-weight:700}
+.calc{background:var(--panel2);border-radius:10px;padding:10px 12px;font:500 14px/1.7 var(--font-mono);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+ul.tips{margin:8px 0 0;padding-left:1.2em;display:grid;gap:6px}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.exp button{text-align:left;display:grid;gap:2px;padding:12px;min-height:0;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--fg);cursor:pointer}
+.exp button:hover{border-color:var(--accent)}
+.exp .t{font-weight:700;font-size:14px}.exp .r{font:600 24px var(--font-mono);color:var(--accent)}.exp .w{font-size:13px;color:var(--muted);line-height:1.45}
+details.quiz{border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:0 14px}
+details.quiz summary{cursor:pointer;padding:12px 0;font-weight:700}
+details.quiz .ans{padding:0 0 12px;color:var(--muted)}
+.s-axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.s-grid{stroke:var(--line);stroke-width:1}
+.s-txt{fill:var(--muted);font:13px var(--font-body)}
+.s-lbl{fill:var(--fg);font:700 15px var(--font-body)}
+.s-mono{font-family:var(--font-mono)}
+.s-force{stroke:var(--force);fill:var(--force)}
+.s-accent{stroke:var(--accent);fill:var(--accent)}
+.s-amber{stroke:var(--amber);fill:var(--amber)}
+.s-good{stroke:var(--good);fill:var(--good)}
+.s-ghost{stroke:var(--ghost);fill:none;stroke-dasharray:6 5;stroke-width:1.6}
+.foot{color:var(--muted);font-size:13px}
+.foot a{color:var(--accent);font-weight:700}
+.bar{height:22px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .15s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.cyl{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;align-items:center}
+@media (max-width:560px){.cyl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style id="mm-design-system">/* MECH · METAL LAB — 오프라인 공통 디자인 */
+:root[data-theme="light"]{
+ --mm-bg:#f2f5fa;--mm-surface:#fff;--mm-ink:#172b49;--mm-muted:#53657c;--mm-line:#dce4ef;--mm-blue:#1764d7;--mm-soft:#eaf2ff;
+ --bg:var(--mm-bg)!important;--panel:var(--mm-surface)!important;--panel2:#f5f8fc!important;--surface:var(--mm-surface)!important;--sunk:#f5f8fc!important;
+ --fg:var(--mm-ink)!important;--ink:var(--mm-ink)!important;--muted:var(--mm-muted)!important;--line:var(--mm-line)!important;--rule:var(--mm-line)!important;
+ --accent:var(--mm-blue)!important;--on-accent:#fff!important;--accent-ink:#fff!important;--accent-soft:var(--mm-soft)!important;--tint:#eaf2ff!important;
+ --paper:#fff!important;--teal:var(--mm-blue)!important;
+ --font-body:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif!important;--font-display:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif!important;
+ --font-mono:Consolas,"SFMono-Regular",monospace!important;--sans:var(--font-body)!important;--display:var(--font-body)!important;--mono:var(--font-mono)!important;
+ --f-body:var(--font-body)!important;--f-display:var(--font-body)!important;--f-mono:var(--font-mono)!important;--font-ui:var(--font-body)!important;
+ color-scheme:light!important;
+}
+html{scroll-behavior:smooth}
+body.mm-page{margin:0;padding:0 24px 24px;background:var(--mm-bg);color:var(--mm-ink);font-family:var(--font-body);font-size:15px;line-height:1.7}
+.mm-page *{box-sizing:border-box}
+.mm-page [hidden]{display:none!important}
+.mm-page .wrap{max-width:1420px;margin-left:auto;margin-right:auto}
+.mm-page h1{font-family:var(--font-body);font-weight:800;font-size:clamp(25px,3.2vw,37px);line-height:1.3;letter-spacing:-1.4px;text-wrap:balance}
+.mm-page h1 small{display:block;font-size:12px;line-height:1.6;font-weight:600;letter-spacing:.02em;color:var(--mm-blue);margin-bottom:8px}
+.mm-page h2{font-family:var(--font-body);font-weight:750;letter-spacing:-.45px}
+.mm-page h3{font-family:var(--font-body);letter-spacing:-.2px}
+.mm-page :is(button,input,select,textarea){font-family:var(--font-body)}
+.mm-page :is(button,a,input,select,textarea):focus-visible{outline:3px solid #1764d7;outline-offset:3px}
+.mm-page :is(.btn,.seg button,.tabs button,.runbtn,.outline){border-radius:8px;font-weight:650;transition:background .15s,border-color .15s,box-shadow .15s}
+.mm-page :is(.btn,.seg button,.tabs button,.runbtn,.outline):hover{box-shadow:0 2px 8px #172b4910}
+.mm-page button:disabled{opacity:.5;box-shadow:none}
+.mm-page input[type="range"]{accent-color:var(--mm-blue);min-width:0;cursor:ew-resize}
+.mm-page :is(input[type="number"],input[type="text"],select,textarea){border-radius:8px;border-color:var(--mm-line)}
+.mm-page .card{border-radius:15px;border-color:var(--mm-line);box-shadow:0 3px 14px #172b4906}
+.mm-page .card:not(.mm-tile){padding:20px}
+.mm-page .card h2{font-size:17px}
+.mm-page :is(.box,.chartcard,.chart-panel,.ladder-wrap){border-radius:13px;border-color:var(--mm-line)}
+.mm-page :is(.stat,.metrics>div){border-radius:10px}
+.mm-page .stat{padding:14px;background:#f3f7fc}
+.mm-page .stat .k{color:var(--mm-muted);font-size:12px;margin-bottom:5px}
+.mm-page .stat .v{font-weight:650}
+.mm-page .kicker,.mm-page .eyebrow{font-family:var(--font-body);font-size:12px;font-weight:750;color:var(--mm-blue);letter-spacing:.08em}
+.mm-page .sub,.mm-page .lede{line-height:1.7}
+.mm-page .ctl{padding:10px 0;border-bottom:1px solid #edf1f7;margin-bottom:8px}
+.mm-page .ctl:last-child{border-bottom:0}
+.mm-page .ctl label{font-weight:650}
+.mm-page .ctl output{font-size:15px}
+.mm-page .grid{gap:20px}
+.mm-page .exp button{border-radius:11px}
+.mm-page details.quiz{border-radius:11px}
+.mm-page .ctypes button{border-radius:12px}
+.mm-page .ctypes button.now{border-color:#e97816;box-shadow:0 0 0 3px #e978161a}
+.mm-page .tbl th,.mm-page .tbl td{padding:9px}
+.mm-page .mm-credit{font:500 12px/1.6 var(--font-body);color:var(--mm-muted);margin:8px 0 12px;letter-spacing:0}
+.mm-page .mm-chrome{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;margin:0 -24px 24px;padding:12px 30px;border-bottom:1px solid var(--mm-line);background:var(--mm-surface);color:var(--mm-ink);position:relative;z-index:15}
+.mm-page .mm-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--mm-ink);font:800 17px/1.2 var(--font-body);letter-spacing:-.5px}
+.mm-page .mm-mark{display:grid;place-items:center;flex:none;width:34px;height:34px;background:var(--mm-blue);color:#fff;font:800 20px/1 var(--font-body);border-radius:9px}
+.mm-page .mm-brand small{display:block;font:500 10px/1.7 var(--font-body);color:var(--mm-muted);letter-spacing:.5px}
+.mm-page .mm-chrome-right{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap}
+.mm-page .mm-author{font:500 12px/1.5 var(--font-body);color:var(--mm-muted)}
+.mm-page .mm-offline{font:650 11px/1.5 var(--font-body);padding:5px 9px;background:#f0f5fb;border:1px solid var(--mm-line);border-radius:20px;color:#355279;white-space:nowrap}
+.mm-page .mm-breadcrumb{max-width:1420px;margin:0 auto 18px;font:500 12px/1.7 var(--font-body);color:var(--mm-muted)}
+.mm-page .mm-breadcrumb a{color:var(--mm-blue);text-decoration:none}
+.mm-page .mm-breadcrumb span{margin:0 7px;color:#8b9ab0}
+.mm-page .mm-menu{position:relative;max-width:1420px;margin:0 auto 16px;font:500 13px/1.5 var(--font-body)}
+.mm-page .mm-menu>summary{display:inline-block;list-style:none;cursor:pointer;color:var(--mm-blue);border:1px solid var(--mm-line);border-radius:8px;padding:7px 12px;background:#fff}
+.mm-page .mm-menu>summary::after{content:" ▾"}
+.mm-page .mm-menu>summary::-webkit-details-marker{display:none}
+.mm-page .mm-menu[open]>summary{background:var(--mm-soft)}
+.mm-page .mm-menu-links{position:absolute;z-index:30;left:0;top:43px;width:min(340px,calc(100vw - 48px));display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#fff;border:1px solid var(--mm-line);border-radius:12px;padding:12px;box-shadow:0 14px 40px #172b491c}
+.mm-page .mm-menu-links a{padding:8px;text-decoration:none;color:var(--mm-muted);border-radius:6px}
+.mm-page .mm-menu-links a:hover,.mm-page .mm-menu-links a[aria-current="page"]{color:var(--mm-blue);background:var(--mm-soft)}
+.mm-page .mm-footer{max-width:1420px;margin:38px auto 0;padding:22px 0 5px;border-top:1px solid var(--mm-line);color:var(--mm-muted);font:500 12px/1.8 var(--font-body)}
+.mm-page .mm-footer-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.mm-page .mm-footer strong{font-weight:750;color:var(--mm-ink)}
+.mm-page .mm-pager{display:flex;gap:8px;flex-wrap:wrap}
+.mm-page .mm-pager a{padding:7px 11px;border:1px solid var(--mm-line);background:#fff;border-radius:8px;text-decoration:none;color:var(--mm-blue)}
+.mm-page .mm-footer-note{margin:9px 0 0;color:var(--mm-muted);font-size:11px}
+.mm-page .mm-rail{display:none}
+.mm-thermo>header,.mm-metal>header{display:none!important}
+.mm-thermo>main,.mm-metal>main{max-width:1420px;width:100%;margin:0 auto;padding:0}
+.mm-thermo :is(.brand,.chart-header h2,.panel-head),.mm-metal .head{color:var(--mm-ink)}
+.mm-thermo nav:not(.mm-any),.mm-metal nav:not(.mm-any){background:#fff;border:1px solid var(--mm-line);border-radius:11px;padding:4px;margin-bottom:18px}
+.mm-thermo nav button,.mm-metal nav button{border-radius:8px}
+.mm-thermo nav button.active,.mm-metal nav button.active{background:var(--mm-soft);color:var(--mm-blue);border-color:var(--mm-blue)}
+.mm-thermo .intro,.mm-metal .intro{margin-bottom:20px}
+.mm-thermo aside{padding:20px}
+.mm-metal .panel{border-radius:14px}
+.mm-thermo .chart-panel{background:#fff}
+.mm-v1 .wrap,.mm-weld .wrap{padding:0}
+.mm-page .tabs{border-radius:11px}
+.mm-cnc .panel,.mm-plc .box,.mm-safety .panel{border-radius:14px}
+.mm-plc .bar{height:auto;min-height:0;overflow:visible;padding:0;background:transparent;border:0}
+.mm-plc .bar h1{font-size:28px}
+.mm-plc .bar .mm-credit{margin-bottom:0}
+.mm-steel .plant{border-radius:14px;overflow:auto}
+.mm-steel .detail{background:#fff;border-color:var(--mm-line);border-radius:14px}
+.mm-safety .stripe{display:none}
+.mm-page :is(.chart-panel,.panel,.col,.side,.workspace,.layout,.work,.intro){min-width:0}
+@media(min-width:1500px){
+ .mm-page:not(.mm-plc){padding-left:238px}
+ .mm-page:not(.mm-plc) .mm-chrome{margin-left:-238px}
+ .mm-page:not(.mm-plc) .mm-rail{display:grid;gap:3px;position:fixed;left:24px;top:105px;width:184px;max-height:calc(100vh - 125px);overflow:auto;padding-right:8px;font:500 13px/1.5 var(--font-body)}
+ .mm-page .mm-rail-title{font-size:11px;font-weight:750;letter-spacing:.06em;color:var(--mm-muted);padding:5px 10px 10px}
+ .mm-page .mm-rail a{padding:9px 11px;border-radius:8px;text-decoration:none;color:var(--mm-muted);display:flex;justify-content:space-between;gap:8px}
+ .mm-page .mm-rail a:hover,.mm-page .mm-rail a[aria-current="page"]{background:var(--mm-soft);color:var(--mm-blue)}
+ .mm-page .mm-rail small{font:500 11px/1.8 var(--font-mono)}
+ .mm-page .mm-rail-foot{border-top:1px solid var(--mm-line);padding:16px 10px;margin-top:14px;font-size:11px;line-height:1.8;color:var(--mm-muted)}
+}
+@media(max-width:880px){
+ .mm-page .grid,.mm-page .grid.even{grid-template-columns:minmax(0,1fr)}
+ .mm-page .mm-chrome{padding:12px 20px}
+ .mm-page .mm-author{display:none}
+ .mm-page .mm-chrome-right{gap:8px}
+}
+@media(max-width:600px){
+ body.mm-page{padding:0 12px 20px;font-size:14px}
+ .mm-page .mm-chrome{margin:0 -12px 20px;padding:12px;min-height:66px}
+ .mm-page .mm-brand{font-size:14px;gap:8px}
+ .mm-page .mm-brand small{font-size:9px}
+ .mm-page .mm-mark{width:30px;height:30px;font-size:18px}
+ .mm-page .mm-offline{font-size:10px;padding:4px 7px}
+ .mm-page h1{font-size:26px;letter-spacing:-1px}
+ .mm-page .card:not(.mm-tile){padding:14px}
+ .mm-page .ctl label{font-size:13px}
+ .mm-page :is(input[type="number"],input[type="text"],select,textarea){font-size:16px;max-width:100%}
+ .mm-page .mm-footer-top{align-items:flex-start;flex-direction:column}
+ .mm-page .mm-pager a{min-height:40px;display:inline-flex;align-items:center}
+ .mm-page .mm-menu-links{width:calc(100vw - 24px)}
+ .mm-page .mm-credits-long{display:block}
+ .mm-page .toolbar,.mm-page .controls{flex-wrap:wrap}
+ .mm-thermo .workspace,.mm-metal .layout{display:flex;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mm-page *{transition:none!important}}
+@page{size:A4;margin:12mm}
+@media print{
+ body.mm-page{padding:0!important;background:#fff!important;color:#172b49}
+ .mm-page .mm-chrome,.mm-page .mm-rail,.mm-page .mm-menu,.mm-page .mm-breadcrumb,.mm-page .mm-pager{display:none!important}
+ .mm-page .mm-footer{font-size:10pt;margin-top:15mm}
+ .mm-page .mm-author,.mm-page .mm-credit{display:block!important}
+ .mm-page .mm-footer-note{display:none}
+ .mm-page .card{box-shadow:none;break-inside:avoid}
+ .mm-page .wrap{max-width:none}
+}
+</style>
+
+<style>
+/* 냉동사이클 흐름 실습실 전용: 계통도 글자, p-h 선도 틀, 상태표 */
+.rc-sch text{font-family:var(--font-body)}
+.rc-sch .t{font-size:17px;fill:var(--fg);font-weight:700}.rc-sch .ts{font-size:14px;fill:var(--muted)}
+.rc-fig{position:relative;min-height:400px}.rc-fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.rc-tbl{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
+.rc-tbl th,.rc-tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.rc-tbl th{font-family:var(--font-body);font-weight:500;color:var(--muted)}
+.rc-tbl th:first-child,.rc-tbl td:first-child{text-align:left;white-space:normal;font-family:var(--font-body)}
+.rc-info{margin:0;padding:12px 14px;border-left:4px solid var(--accent);background:var(--panel2);border-radius:0 8px 8px 0}
+.rc-ctl small{display:block;color:var(--muted);font-size:13px}
+@media(max-width:600px){.rc-fig{min-height:340px}.rc-tbl{font-size:13px}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">공조냉동 · 증기압축 냉동사이클</div>
+    <h1>냉동사이클 흐름 실습실</h1>
+    <p class="lede">냉매는 압축기 → 응축기 → 팽창밸브 → 증발기를 돌며 냉장실의 열을 바깥으로 옮겨요. 왼쪽 계통도에서 테두리가 있는 점 하나를 따라가면서, 오른쪽 p-h 선도에서 같은 점이 어디에 있는지 맞춰 보세요.</p>
+  </header>
+
+  <section class="card" aria-label="과정 고르기">
+    <div class="seg" id="procs" role="group" aria-label="과정 선택">
+      <button type="button" data-v="all">전체 흐름</button>
+      <button type="button" data-v="12">① → ② 압축</button>
+      <button type="button" data-v="23">② → ③ 응축</button>
+      <button type="button" data-v="34">③ → ④ 팽창</button>
+      <button type="button" data-v="41">④ → ① 증발</button>
+    </div>
+    <p class="rc-info" id="pinfo" style="margin-top:12px"></p>
+  </section>
+
+  <div class="grid even">
+    <section class="card" aria-label="계통도">
+      <h2>계통도 · 냉매 R-134a</h2>
+      <p class="sub">진하고 작은 점은 액, 옅고 큰 점은 증기예요. 빨강에 가까울수록 뜨거워요.</p>
+      <svg id="sch" class="rc-sch" viewBox="0 0 540 440" role="img" aria-label="압축기, 응축기, 팽창밸브, 증발기를 냉매가 도는 계통도"></svg>
+      <p style="margin:8px 0 0"><span class="pill info" id="where">-</span> <span class="foot" id="tracer"></span></p>
+    </section>
+    <section class="card" aria-label="p-h 선도">
+      <h2>몰리에르 선도 (p-h 선도)</h2>
+      <p class="sub">세로축 압력은 로그 눈금이에요. 계통도와 같은 자리에 같은 번호가 놓여요. 위쪽이 고압, 아래쪽이 저압이에요.</p>
+      <div class="rc-fig" id="phf"><svg id="ph" role="img" aria-label="p-h 선도 위의 냉동사이클"></svg></div>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="card" aria-label="결과">
+      <h2>한 바퀴의 결과 (냉매 1 kg)</h2>
+      <div class="stats" id="stats"></div>
+      <p class="foot" style="margin:12px 0 4px" id="carnot"></p>
+      <div class="bar" aria-hidden="true"><i id="mbar"></i></div>
+      <div class="calc" id="calc" style="margin-top:12px"></div>
+      <table class="rc-tbl" aria-label="각 점의 상태"><thead><tr><th>점</th><th>온도 ℃</th><th>압력 MPa</th><th>h kJ/kg</th></tr></thead><tbody id="tb"></tbody></table>
+    </section>
+    <section class="card rc-ctl" aria-label="조작판">
+      <h2>조건 바꾸기</h2>
+      <div class="seg" id="pre" style="margin:8px 0 14px" role="group" aria-label="예시 조건">
+        <button type="button" data-v="base">기본</button>
+        <button type="button" data-v="fridge">가정용 냉장고</button>
+        <button type="button" data-v="ac">에어컨 냉방</button>
+        <button type="button" data-v="dirty">응축기에 먼지</button>
+      </div>
+      <div class="ctl"><label for="ste">증발온도 t<sub>e</sub> <output id="ote"></output></label><input id="ste" type="range" min="-30" max="15" step="1"><small>증발기 안에서 냉매가 끓는 온도 → 저압이 정해져요</small></div>
+      <div class="ctl"><label for="stc">응축온도 t<sub>c</sub> <output id="otc"></output></label><input id="stc" type="range" min="20" max="60" step="1"><small>응축기 안에서 냉매가 액으로 바뀌는 온도 → 고압이 정해져요</small></div>
+      <div class="ctl"><label for="ssh">과열도 <output id="osh"></output></label><input id="ssh" type="range" min="0" max="15" step="1"><small>증발기 출구 온도 − 증발온도</small></div>
+      <div class="ctl"><label for="ssc">과냉각도 <output id="osc"></output></label><input id="ssc" type="range" min="0" max="15" step="1"><small>응축온도 − 팽창밸브 입구 온도</small></div>
+      <div class="row"><button class="btn primary" id="play" type="button">멈추기</button><label for="spd" class="foot">흐름 속도</label><input id="spd" type="range" min="0.3" max="2.5" step="0.1" value="1" style="width:130px"></div>
+      <p class="foot" style="margin:10px 0 0">응축온도는 증발온도보다 15 ℃ 이상 높게 맞춰져요.</p>
+    </section>
+  </div>
+
+  <div class="grid even">
+    <section class="card" aria-label="네 과정">
+      <h2>네 과정</h2>
+      <ul class="tips">
+        <li><b>① → ② 압축</b>: 압축기가 저압의 과열 증기를 눌러 고압·고온 증기로 만들어요. 일 w가 들어와 엔탈피가 커져요. 선도에서는 등엔트로피선을 따라 오른쪽 위로 올라가요.</li>
+        <li><b>② → ③ 응축</b>: 뜨거운 증기가 바깥 공기에 열을 버려요. 과열이 빠지고, 액으로 바뀌고, 조금 더 식어 과냉각액이 돼요. 압력이 그대로라 수평선이에요.</li>
+        <li><b>③ → ④ 팽창</b>: 팽창밸브를 지나며 압력이 뚝 떨어져요. 일도 열도 주고받지 않아(교축) 엔탈피는 그대로, 선도에서는 수직선이에요. 일부가 증발해 차가운 습증기가 돼요.</li>
+        <li><b>④ → ① 증발</b>: 차가운 습증기가 냉장실 공기의 열을 흡수하며 끓어요. 다 끓은 뒤 조금 더 데워져 과열 증기로 압축기에 들어가요. 이 열이 냉동효과 q<sub>e</sub>예요.</li>
+      </ul>
+    </section>
+    <section class="card" aria-label="공식" id="mm-theory">
+      <h2>공식과 선도 그리는 순서</h2>
+      <div class="formula"><span class="hl-a">COP</span> = q<sub>e</sub> / w = (h₁ − h₄) / (h₂ − h₁)<br><span class="hl-f">q<sub>c</sub></span> = q<sub>e</sub> + w</div>
+      <ul class="tips">
+        <li>증발온도와 응축온도의 포화압력에서 수평선 두 개(저압선·고압선)를 그어요.</li>
+        <li>저압선 위 포화증기선에서 과열도만큼 오른쪽이 ①, 거기서 등엔트로피선을 따라 고압선까지 올라간 곳이 ②예요.</li>
+        <li>고압선 위 포화액선에서 과냉각도만큼 왼쪽이 ③, 거기서 수직으로 저압선까지 내린 곳이 ④예요(h₄ = h₃).</li>
+        <li>카르노 COP = T<sub>e</sub> / (T<sub>c</sub> − T<sub>e</sub>)(절대온도 K)는 같은 온도 사이에서 넘을 수 없는 상한이에요.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="card" aria-label="현장 연결">
+    <h2>그래서 현장에서는</h2>
+    <ul class="tips">
+      <li><b>응축기 청소</b>: 응축기 핀에 먼지가 쌓이면 열이 잘 안 빠져 응축온도(고압)가 올라가요. 압축일이 늘고 COP가 떨어져 전기를 더 써요.</li>
+      <li><b>냉장실 설정 온도</b>: 필요 이상으로 낮추면 증발온도가 내려가 압축비가 커져요. 같은 열을 빼는 데 전기가 더 들어요.</li>
+      <li><b>온도식 팽창밸브</b>는 증발기 출구의 과열도를 감지해 냉매 양을 조절해요. 과열도를 지켜 압축기에 액이 들어가지 않게 해요.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-label="생각해보기" id="mm-inquiry">
+    <h2>생각해 보기</h2>
+    <p class="sub">먼저 예상해 보고, 답을 펼쳐 ‘해 보기’로 조건을 맞춰 확인하세요.</p>
+    <div style="display:grid;gap:10px;margin-top:10px" id="qs"></div>
+  </section>
+  <p class="foot">물성값: 냉매 R-134a를 CoolProp 8.1로 계산한 값을 5 ℃ 간격 표로 넣고 그 사이를 보간한 근삿값이에요(엔탈피 기준 0 ℃ 포화액 200 kJ/kg). 압축은 등엔트로피, 배관 압력 손실과 열손실이 없는 이론 사이클이라 실제 기기의 COP는 이보다 낮아요. 교재 선도와는 냉매나 기준점이 달라 숫자가 조금 다를 수 있어요.</p>
+  <p class="foot"><a href="index.html">전체 자료 목록으로</a></p>
+</div>
+
+<script>
+(()=>{
+const D={"sat":[[-40,0.05121,148.14,374.0],[-35,0.06614,154.44,377.17],[-30,0.08438,160.79,380.32],[-25,0.1064,167.19,383.45],[-20,0.13273,173.64,386.55],[-15,0.16394,180.14,389.63],[-10,0.2006,186.7,392.66],[-5,0.24334,193.32,395.66],[0,0.2928,200.0,398.6],[5,0.34966,206.75,401.49],[10,0.41461,213.58,404.32],[15,0.48837,220.48,407.07],[20,0.57171,227.47,409.75],[25,0.66538,234.55,412.33],[30,0.7702,241.72,414.82],[35,0.88698,249.01,417.19],[40,1.01659,256.41,419.43],[45,1.15992,263.94,421.52],[50,1.31791,271.62,423.44],[55,1.49151,279.47,425.15],[60,1.68178,287.5,426.63],[65,1.88982,295.76,427.82],[70,2.11683,304.28,428.65],[75,2.36412,313.13,429.03],[80,2.6332,322.39,428.81],[85,2.92583,332.22,427.76],[90,3.24418,342.93,425.42],[95,3.59123,355.25,420.67],[100,3.97238,373.3,407.68],[100.5,4.01289,376.84,404.02]],"crit":[101.06,4.0593,389.64],"Tes":[-30,-25,-20,-15,-10,-5,0,5,10,15],"Tcs":[20,25,30,35,40,45,50,55,60],"SHs":[0,5,10,15],"h2":[419.7,424.6,429.4,434.3,423.0,428.0,432.9,437.9,426.2,431.3,436.3,441.3,429.3,434.4,439.6,444.7,432.3,437.5,442.7,447.9,435.2,440.5,445.8,451.1,438.0,443.4,448.7,454.1,440.7,446.1,451.6,457.0,443.3,448.8,454.3,459.9,418.1,422.9,427.8,432.6,421.4,426.3,431.2,436.1,424.5,429.6,434.6,439.6,427.6,432.7,437.8,442.9,430.6,435.8,440.9,446.1,433.4,438.7,444.0,449.2,436.2,441.5,446.9,452.2,438.9,444.3,449.7,455.1,441.4,446.9,452.4,457.9,416.7,421.5,426.3,431.1,419.9,424.8,429.7,434.6,423.1,428.1,433.0,438.0,426.1,431.2,436.3,441.3,429.0,434.2,439.4,444.5,431.9,437.1,442.4,447.6,434.6,439.9,445.3,450.6,437.2,442.7,448.1,453.4,439.8,445.3,450.8,456.2,415.4,420.2,425.0,429.8,418.6,423.5,428.4,433.3,421.7,426.7,431.7,436.7,424.8,429.8,434.9,439.9,427.7,432.8,438.0,443.1,430.5,435.7,441.0,446.2,433.2,438.5,443.8,449.1,435.8,441.2,446.6,452.0,438.3,443.8,449.3,454.8,414.3,419.1,423.9,428.7,417.5,422.4,427.3,432.1,420.6,425.6,430.5,435.5,423.6,428.7,433.7,438.7,426.5,431.6,436.8,441.9,429.3,434.5,439.7,444.9,432.0,437.3,442.6,447.9,434.6,440.0,445.4,450.7,437.1,442.6,448.0,453.5,413.3,418.1,422.9,427.7,416.5,421.4,426.3,431.1,419.6,424.6,429.5,434.5,422.5,427.6,432.7,437.7,425.4,430.6,435.7,440.8,428.2,433.5,438.7,443.9,430.9,436.2,441.5,446.8,433.4,438.9,444.3,449.6,435.9,441.4,446.9,452.3,412.4,417.2,422.0,426.8,415.6,420.5,425.4,430.3,418.7,423.7,428.6,433.6,421.6,426.7,431.8,436.8,424.5,429.7,434.8,439.9,427.2,432.5,437.7,442.9,429.9,435.3,440.6,445.9,432.5,437.9,443.3,448.7,434.9,440.5,445.9,451.4,411.6,416.5,421.3,426.1,414.8,419.7,424.6,429.5,417.9,422.9,427.9,432.8,420.8,425.9,431.0,436.0,423.7,428.9,434.0,439.1,426.4,431.7,436.9,442.1,429.0,434.4,439.7,445.0,431.6,437.1,442.5,447.8,434.0,439.6,445.1,450.5,410.9,415.8,420.7,425.5,414.1,419.1,424.0,428.9,417.1,422.2,427.2,432.2,420.1,425.2,430.3,435.4,422.9,428.1,433.3,438.5,425.6,431.0,436.2,441.5,428.3,433.7,439.0,444.3,430.8,436.3,441.7,447.1,433.2,438.8,444.4,449.8,410.3,415.2,420.1,424.9,413.5,418.5,423.4,428.3,416.5,421.6,426.6,431.6,419.4,424.6,429.7,434.8,422.2,427.5,432.7,437.9,425.0,430.3,435.6,440.9,427.6,433.0,438.4,443.7,430.1,435.6,441.1,446.5,432.5,438.2,443.7,449.2],"T2":[30.1,35.1,40.2,45.2,35.6,40.6,45.6,50.6,41.0,45.9,50.9,55.9,46.3,51.2,56.2,61.2,51.6,56.5,61.4,66.4,57.0,61.8,66.6,71.5,62.3,67.0,71.8,76.7,67.6,72.2,77.0,81.8,72.9,77.5,82.2,86.9,28.5,33.4,38.4,43.5,33.9,38.9,43.8,48.8,39.3,44.2,49.2,54.1,44.7,49.6,54.5,59.4,50.0,54.8,59.7,64.6,55.4,60.1,64.9,69.8,60.7,65.4,70.1,74.9,66.0,70.6,75.3,80.1,71.4,75.9,80.5,85.2,27.0,31.9,36.9,41.9,32.5,37.4,42.3,47.3,37.9,42.8,47.7,52.6,43.3,48.1,53.0,57.9,48.6,53.4,58.2,63.1,54.0,58.7,63.5,68.3,59.3,64.0,68.7,73.5,64.7,69.3,73.9,78.6,70.1,74.6,79.1,83.8,25.7,30.6,35.6,40.6,31.2,36.1,41.0,45.9,36.6,41.5,46.3,51.3,42.0,46.8,51.7,56.5,47.4,52.1,56.9,61.8,52.7,57.4,62.2,67.0,58.1,62.7,67.4,72.2,63.5,68.0,72.7,77.3,68.9,73.4,77.9,82.5,24.6,29.5,34.4,39.4,30.0,34.9,39.8,44.8,35.5,40.3,45.2,50.1,40.9,45.7,50.5,55.4,46.3,51.0,55.8,60.6,51.7,56.3,61.1,65.8,57.1,61.7,66.3,71.0,62.5,67.0,71.6,76.2,67.9,72.3,76.8,81.4,23.6,28.5,33.4,38.4,29.1,33.9,38.8,43.8,34.5,39.3,44.2,49.1,39.9,44.7,49.5,54.4,45.3,50.1,54.8,59.6,50.7,55.4,60.1,64.9,56.1,60.7,65.4,70.1,61.6,66.0,70.6,75.3,67.0,71.4,75.9,80.5,22.7,27.6,32.5,37.5,28.2,33.1,38.0,42.9,33.6,38.5,43.3,48.2,39.1,43.8,48.7,53.5,44.5,49.2,54.0,58.8,49.9,54.5,59.2,64.0,55.3,59.9,64.5,69.2,60.8,65.2,69.8,74.4,66.2,70.6,75.1,79.6,21.9,26.8,31.8,36.7,27.4,32.3,37.2,42.1,32.9,37.7,42.6,47.5,38.3,43.1,47.9,52.8,43.7,48.5,53.2,58.0,49.2,53.8,58.5,63.3,54.6,59.2,63.8,68.5,60.0,64.5,69.1,73.7,65.5,69.9,74.4,78.9,21.2,26.1,31.1,36.0,26.7,31.6,36.5,41.5,32.2,37.0,41.9,46.8,37.6,42.4,47.3,52.1,43.1,47.8,52.6,57.4,48.5,53.2,57.9,62.6,54.0,58.5,63.2,67.9,59.4,63.9,68.5,73.1,64.9,69.3,73.8,78.3,20.6,25.5,30.5,35.5,26.1,31.0,36.0,40.9,31.6,36.4,41.3,46.3,37.0,41.8,46.7,51.6,42.5,47.2,52.0,56.8,47.9,52.6,57.3,62.1,53.4,58.0,62.6,67.3,58.9,63.4,67.9,72.6,64.4,68.8,73.3,77.8],"h1":[380.3,384.2,388.1,392.1,383.4,387.4,391.4,395.5,386.6,390.6,394.7,398.8,389.6,393.8,398.0,402.1,392.7,396.9,401.2,405.4,395.7,400.0,404.4,408.7,398.6,403.1,407.5,412.0,401.5,406.1,410.6,415.1,404.3,409.0,413.7,418.3,407.1,411.9,416.7,421.4],"h3":[227.5,220.5,213.6,206.8,234.5,227.5,220.5,213.6,241.7,234.5,227.5,220.5,249.0,241.7,234.6,227.5,256.4,249.0,241.7,234.6,263.9,256.4,249.0,241.7,271.6,263.9,256.4,249.0,279.5,271.6,263.8,256.3,287.5,279.4,271.5,263.8],"iso":{"0":[[404.9,0.0501],[404.8,0.0562],[404.6,0.0631],[404.4,0.0708],[404.2,0.0794],[404.0,0.0891],[403.7,0.1],[403.4,0.1122],[403.1,0.1259],[402.7,0.1413],[402.3,0.1585],[401.8,0.1778],[401.2,0.1995],[400.6,0.2239],[399.8,0.2512],[398.9,0.2818],[398.6,0.2928]],"20":[[421.3,0.0501],[421.2,0.0562],[421.0,0.0631],[420.9,0.0708],[420.7,0.0794],[420.5,0.0891],[420.3,0.1],[420.1,0.1122],[419.8,0.1259],[419.5,0.1413],[419.2,0.1585],[418.8,0.1778],[418.3,0.1995],[417.8,0.2239],[417.3,0.2512],[416.6,0.2818],[415.9,0.3162],[415.0,0.3548],[414.1,0.3981],[412.9,0.4467],[411.6,0.5012],[410.0,0.5623],[409.7,0.5717]],"40":[[438.3,0.0501],[438.2,0.0562],[438.1,0.0631],[437.9,0.0708],[437.8,0.0794],[437.7,0.0891],[437.5,0.1],[437.3,0.1122],[437.1,0.1259],[436.8,0.1413],[436.5,0.1585],[436.2,0.1778],[435.9,0.1995],[435.5,0.2239],[435.0,0.2512],[434.5,0.2818],[433.9,0.3162],[433.2,0.3548],[432.5,0.3981],[431.6,0.4467],[430.6,0.5012],[429.5,0.5623],[428.1,0.631],[426.6,0.7079],[424.7,0.7943],[422.5,0.8913],[419.9,1.0],[419.4,1.0166]],"60":[[455.9,0.0501],[455.9,0.0562],[455.8,0.0631],[455.7,0.0708],[455.6,0.0794],[455.4,0.0891],[455.3,0.1],[455.1,0.1122],[454.9,0.1259],[454.7,0.1413],[454.5,0.1585],[454.2,0.1778],[453.9,0.1995],[453.6,0.2239],[453.2,0.2512],[452.8,0.2818],[452.3,0.3162],[451.8,0.3548],[451.1,0.3981],[450.4,0.4467],[449.6,0.5012],[448.7,0.5623],[447.7,0.631],[446.4,0.7079],[445.0,0.7943],[443.4,0.8913],[441.5,1.0],[439.3,1.122],[436.6,1.2589],[433.3,1.4125],[429.2,1.5849],[426.6,1.6818]],"80":[[474.3,0.0501],[474.2,0.0562],[474.1,0.0631],[474.0,0.0708],[473.9,0.0794],[473.8,0.0891],[473.7,0.1],[473.6,0.1122],[473.4,0.1259],[473.2,0.1413],[473.0,0.1585],[472.8,0.1778],[472.5,0.1995],[472.3,0.2239],[471.9,0.2512],[471.6,0.2818],[471.2,0.3162],[470.7,0.3548],[470.2,0.3981],[469.6,0.4467],[468.9,0.5012],[468.2,0.5623],[467.3,0.631],[466.3,0.7079],[465.2,0.7943],[463.9,0.8913],[462.4,1.0],[460.7,1.122],[458.7,1.2589],[456.3,1.4125],[453.5,1.5849],[450.1,1.7783],[445.9,1.9953],[440.5,2.2387],[433.0,2.5119],[428.8,2.6332]],"100":[[493.2,0.0501],[493.2,0.0562],[493.1,0.0631],[493.0,0.0708],[492.9,0.0794],[492.9,0.0891],[492.7,0.1],[492.6,0.1122],[492.5,0.1259],[492.3,0.1413],[492.2,0.1585],[492.0,0.1778],[491.8,0.1995],[491.5,0.2239],[491.2,0.2512],[490.9,0.2818],[490.6,0.3162],[490.2,0.3548],[489.7,0.3981],[489.2,0.4467],[488.7,0.5012],[488.0,0.5623],[487.3,0.631],[486.5,0.7079],[485.5,0.7943],[484.4,0.8913],[483.2,1.0],[481.8,1.122],[480.2,1.2589],[478.3,1.4125],[476.1,1.5849],[473.5,1.7783],[470.5,1.9953],[466.9,2.2387],[462.4,2.5119],[407.7,3.9724]]}};
+const $=id=>document.getElementById(id);
+const SVGNS='http://www.w3.org/2000/svg';
+const fmt=(v,n=1)=>{let r=+(+v).toFixed(n);if(r===0)r=0;return r.toLocaleString('ko-KR',{minimumFractionDigits:n,maximumFractionDigits:n});};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const st={te:-10,tc:40,sh:5,sc:5,proc:'all',run:!reduce,spd:1};
+
+// 물성 보간
+const S=D.sat;
+function satAt(t){let i=0;while(i<S.length-2&&S[i+1][0]<t)i++;const a=S[i],b=S[i+1],f=(t-a[0])/(b[0]-a[0]);
+ return{p:Math.exp(Math.log(a[1])+f*(Math.log(b[1])-Math.log(a[1]))),hf:a[2]+f*(b[2]-a[2]),hg:a[3]+f*(b[3]-a[3])}}
+function tsat(p){const lp=Math.log(p);let i=0;while(i<S.length-2&&Math.log(S[i+1][1])<lp)i++;const a=S[i],b=S[i+1];
+ return a[0]+(lp-Math.log(a[1]))/(Math.log(b[1])-Math.log(a[1]))*(b[0]-a[0])}
+function idx(arr,v){let i=0;while(i<arr.length-2&&arr[i+1]<v)i++;return[i,Math.max(0,Math.min(1,(v-arr[i])/(arr[i+1]-arr[i])))]}
+function bil(g,A,B,a,b){const[i,f]=idx(A,a),[j,h]=idx(B,b),n=B.length,v=(x,y)=>g[x*n+y];
+ return (1-f)*((1-h)*v(i,j)+h*v(i,j+1))+f*((1-h)*v(i+1,j)+h*v(i+1,j+1))}
+function tril(g,te,tc,sh){const[i,f]=idx(D.Tes,te),[j,h]=idx(D.Tcs,tc),[k,e]=idx(D.SHs,sh),nj=D.Tcs.length,nk=D.SHs.length;
+ const v=(x,y,z)=>g[(x*nj+y)*nk+z];let s=0;
+ for(const[x,wx]of[[i,1-f],[i+1,f]])for(const[y,wy]of[[j,1-h],[j+1,h]])for(const[z,wz]of[[k,1-e],[k+1,e]])s+=wx*wy*wz*v(x,y,z);return s}
+let C={};
+function calc(){const{te,tc,sh,sc}=st;const E=satAt(te),K=satAt(tc);
+ const h1=bil(D.h1,D.Tes,D.SHs,te,sh),h2=tril(D.h2,te,tc,sh),t2=tril(D.T2,te,tc,sh),h3=bil(D.h3,D.Tcs,[0,5,10,15],tc,sc),h4=h3;
+ const qe=h1-h4,w=h2-h1,qc=h2-h3;
+ C={te,tc,sh,sc,pe:E.p,pc:K.p,E,K,h1,h2,h3,h4,t1:te+sh,t2,t3:tc-sc,t4:te,qe,w,qc,cop:qe/w,carnot:(te+273.15)/(tc-te),x4:(h4-E.hf)/(E.hg-E.hf)}}
+
+// 계통도
+const sch=$('sch');
+let up=true,dB='M430,120 L360,120';for(let x=360;x>180;x-=30){const y=up?88:152;dB+=` L${x},${y} L${x-30},${y}`;up=!up}dB+=' L180,120 L110,120';
+up=false;let dD='M110,320 L180,320';for(let x=180;x<360;x+=30){const y=up?288:352;dD+=` L${x},${y} L${x+30},${y}`;up=!up}dD+=' L360,320 L430,320';
+const segD={'12':'M430,320 L430,120','23':dB,'34':'M110,120 L110,320','41':dD};
+const wavy=(x,y1,y2,c)=>{const s=y2<y1?9:-9,d=(y2-y1)/2;return `<path d="M${x},${y1} q-6,${d/2} 0,${d} t0,${d}" fill="none" stroke="${c}" stroke-linecap="round"/><path d="M${x-7},${y2+s} L${x},${y2} L${x+7},${y2+s}" fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round"/>`};
+const tint=c=>`color-mix(in srgb, ${c} 12%, transparent)`;
+sch.innerHTML=`<defs>
+<linearGradient id="rcgA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--force)"/></linearGradient>
+<linearGradient id="rcgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--force)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>
+<g id="cp23"><rect x="168" y="74" width="204" height="92" rx="8" fill="${tint('var(--force)')}"/></g>
+<g id="cp41"><rect x="168" y="274" width="204" height="92" rx="8" fill="${tint('var(--accent)')}"/></g>
+<g fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity=".35">
+<path id="s12" d="${segD['12']}" stroke="url(#rcgA)"/><path id="s23" d="${segD['23']}" stroke="var(--force)"/>
+<path id="s34" d="${segD['34']}" stroke="url(#rcgC)"/><path id="s41" d="${segD['41']}" stroke="var(--accent)"/></g>
+<g id="heatC">${[220,270,320].map(x=>wavy(x,66,28,'var(--force)')).join('')}</g>
+<g id="heatE">${[220,270,320].map(x=>wavy(x,412,374,'var(--accent)')).join('')}</g>
+<g id="cp12"><circle cx="430" cy="220" r="34" fill="var(--panel)" stroke="var(--fg)" stroke-width="2.5"/><path d="M402,238 L458,228 M402,202 L458,212" stroke="var(--fg)" stroke-width="2.5"/>
+<g id="workA"><path d="M528,268 L470,238" stroke="var(--fg)" stroke-linecap="round" fill="none"/><path d="M478,232 L470,238 L479,243" stroke="var(--fg)" fill="none" stroke-width="2.5" stroke-linecap="round"/></g></g>
+<g id="cp34"><path d="M94,204 L126,204 L94,236 L126,236 Z" fill="var(--panel)" stroke="var(--fg)" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="parts"></g>
+<text x="380" y="40" class="t">응축기</text><text x="380" y="60" class="ts" id="lqc" style="fill:var(--force)"></text>
+<text x="380" y="396" class="t">증발기</text><text x="380" y="416" class="ts" id="lqe" style="fill:var(--accent)"></text>
+<text x="472" y="196" class="t">압축기</text><text x="472" y="216" class="ts" id="lw"></text>
+<text x="84" y="214" class="t" text-anchor="end">팽창</text><text x="84" y="234" class="t" text-anchor="end">밸브</text>
+<text x="160" y="432" class="ts">냉장실 공기의 열</text>
+<line x1="150" y1="222" x2="380" y2="222" stroke="var(--line)" stroke-dasharray="5 5"/>
+<text x="265" y="204" class="ts" text-anchor="middle" id="lhp" style="fill:var(--force)"></text>
+<text x="265" y="250" class="ts" text-anchor="middle" id="llp" style="fill:var(--accent)"></text>
+${[[1,452,342],[2,452,98],[3,88,98],[4,88,342]].map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="12" fill="var(--fg)"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:var(--panel);font-size:14px;font-weight:700">${n}</text>`).join('')}`;
+const segs=['12','23','34','41'].map(k=>{const p=$('s'+k);return{k,p,L:p.getTotalLength()}});
+const Ltot=segs.reduce((a,s)=>a+s.L,0);
+const N=44,parts=[];
+for(let i=0;i<N;i++){const c=document.createElementNS(SVGNS,'circle');if(i===0){c.setAttribute('stroke','var(--fg)');c.setAttribute('stroke-width','2.5')}$('parts').appendChild(c);parts.push(c)}
+let s0=0;
+
+// 고리 위 위치 s → 냉매 상태
+function stateAt(s){s=((s%Ltot)+Ltot)%Ltot;let acc=0,sg=segs[0];for(const g of segs){if(s<acc+g.L){sg=g;break}acc+=g.L}
+ const f=(s-acc)/sg.L,pt=sg.p.getPointAtLength(s-acc);let h,p,T,x;const{E,K}=C;
+ if(sg.k==='12'){h=C.h1+(C.h2-C.h1)*f;p=Math.exp(Math.log(C.pe)+f*Math.log(C.pc/C.pe));T=C.t1+(C.t2-C.t1)*f;x=1.2}
+ else if(sg.k==='23'){h=C.h2-(C.h2-C.h3)*f;p=C.pc;if(h>K.hg){T=C.tc+(C.t2-C.tc)*(h-K.hg)/(C.h2-K.hg);x=1.2}else if(h>=K.hf){T=C.tc;x=(h-K.hf)/(K.hg-K.hf)}else{T=C.tc-C.sc*(K.hf-h)/((K.hf-C.h3)||1);x=-0.2}}
+ else if(sg.k==='34'){h=C.h3;p=Math.exp(Math.log(C.pc)+f*Math.log(C.pe/C.pc));const ts=tsat(p);T=Math.min(C.t3,ts);const q=satAt(ts);x=h<q.hf?-0.2:(h-q.hf)/(q.hg-q.hf)}
+ else{h=C.h4+(C.h1-C.h4)*f;p=C.pe;if(h<=E.hg){T=C.te;x=(h-E.hf)/(E.hg-E.hf)}else{T=C.te+C.sh*(h-E.hg)/((C.h1-E.hg)||1);x=1.2}}
+ return{k:sg.k,pt,h,p,T,x}}
+const col=T=>`color-mix(in oklab, var(--force) ${Math.max(0,Math.min(100,(T+25)/1.05)).toFixed(0)}%, var(--accent))`;
+const phase=r=>r.x<=-0.05?'과냉각액':r.x>=1.05?'과열 증기':r.x<=0.01?'포화액':r.x>=0.99?'포화 증기':`습증기 (건도 ${fmt(r.x,2)})`;
+const where={'12':'압축기','23':'응축기','34':'팽창밸브','41':'증발기'};
+let PX=null;
+function drawParts(){let tr;for(let i=0;i<N;i++){const r=stateAt(s0+i*Ltot/N);if(i===0)tr=r;const c=parts[i],xx=Math.max(0,Math.min(1,r.x));
+ c.setAttribute('cx',r.pt.x.toFixed(1));c.setAttribute('cy',r.pt.y.toFixed(1));c.setAttribute('r',(i===0?7:3.6+2.2*xx).toFixed(1));
+ c.style.fill=col(r.T);c.style.fillOpacity=(1-0.7*xx).toFixed(2);c.style.opacity=st.proc==='all'||st.proc===r.k||i===0?1:.25}
+ $('where').textContent='테두리 점: '+where[tr.k];
+ $('tracer').textContent=`${phase(tr)} · ${fmt(tr.T,1)} ℃ · ${fmt(tr.p,3)} MPa · h ${fmt(tr.h,0)} kJ/kg`;
+ const m=$('trk');if(m&&PX){m.setAttribute('cx',PX.x(tr.h));m.setAttribute('cy',PX.y(tr.p))}}
+
+// p-h 선도 (화면 폭에 맞춰 다시 그림)
+const ph=$('ph');
+function drawPH(){const W=ph.clientWidth,H=ph.clientHeight;if(!W||!H)return;const narrow=W<520;
+ const m={l:narrow?44:56,r:12,t:12,b:78},h0=140,h1=470,p0=0.06,p1=3;
+ const x=h=>m.l+(h-h0)/(h1-h0)*(W-m.l-m.r),y=p=>m.t+(Math.log(p1)-Math.log(p))/(Math.log(p1)-Math.log(p0))*(H-m.t-m.b);PX={x,y};
+ const yb=H-m.b;let o=`<defs><clipPath id="rcclp"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${yb-m.t}"/></clipPath></defs>`;
+ const dome=S.map(r=>`${x(r[2]).toFixed(1)},${y(r[1]).toFixed(1)}`).join(' ')+` ${x(D.crit[2])},${y(D.crit[1])} `+S.slice().reverse().map(r=>`${x(r[3]).toFixed(1)},${y(r[1]).toFixed(1)}`).join(' ');
+ o+=`<g clip-path="url(#rcclp)"><polygon points="${dome}" fill="var(--panel2)" stroke="var(--muted)" stroke-width="1.5"/>`;
+ for(const pt of [0.1,0.2,0.5,1,2])o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(pt)}" y2="${y(pt)}" class="s-grid"/>`;
+ let lastx=-99;const isoL=[];
+ for(const[t,pts]of Object.entries(D.iso)){o+=`<polyline points="${pts.map(q=>x(q[0]).toFixed(1)+','+y(q[1]).toFixed(1)).join(' ')}" class="s-ghost" style="stroke-width:1.2"/>`;
+  const q=pts.find(q=>q[1]>=0.07)||pts[0];const lx=x(q[0]);if(lx-lastx>38&&lx<W-m.r-10){isoL.push(`<text x="${lx+4}" y="${y(q[1])-4}" class="s-txt">${t}℃</text>`);lastx=lx}}
+ o+=isoL.join('');
+ const P1=[x(C.h1),y(C.pe)],P2=[x(C.h2),y(C.pc)],P3=[x(C.h3),y(C.pc)],P4=[x(C.h4),y(C.pe)];
+ const segc={'12':'var(--fg)','23':'var(--force)','34':'var(--muted)','41':'var(--accent)'},pp={'12':[P1,P2],'23':[P2,P3],'34':[P3,P4],'41':[P4,P1]};
+ for(const k of['12','23','34','41']){const on=st.proc==='all'||st.proc===k,[a,b]=pp[k];
+  o+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${segc[k]}" stroke-width="${st.proc===k?6:3.5}" stroke-linecap="round" opacity="${on?1:.25}"/>`}
+ o+=`<text x="${x(250)}" y="${y(0.13)}" class="s-txt" text-anchor="middle">습증기</text></g>`;
+ [[1,P1,10,14],[2,P2,10,-8],[3,P3,-20,-8],[4,P4,-20,18]].forEach(([n,P,dx,dy])=>o+=`<circle cx="${P[0]}" cy="${P[1]}" r="4.5" fill="var(--fg)"/><text x="${P[0]+dx}" y="${P[1]+dy}" class="s-lbl">${n}</text>`);
+ o+=`<circle id="trk" r="7" fill="none" stroke="var(--fg)" stroke-width="2.5"/>`;
+ o+=`<line x1="${m.l}" y1="${yb}" x2="${W-m.r}" y2="${yb}" class="s-axis"/><line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${yb}" class="s-axis"/>`;
+ for(const pt of [0.1,0.2,0.5,1,2])o+=`<text x="${m.l-6}" y="${y(pt)+4}" class="s-txt s-mono" text-anchor="end">${pt}</text>`;
+ for(let h=150;h<=450;h+=narrow?100:50)o+=`<text x="${x(h)}" y="${yb+17}" class="s-txt s-mono" text-anchor="middle">${h}</text>`;
+ o+=`<text x="${m.l+4}" y="${m.t+14}" class="s-txt">p MPa</text><text x="${W-m.r}" y="${yb-6}" class="s-txt" text-anchor="end">h kJ/kg</text>`;
+ const bar=(ha,hb,yy,c,lab)=>{const a=x(ha),wd=x(hb)-a;return`<rect x="${a}" y="${yy}" width="${wd}" height="20" rx="3" fill="${c}"/>`+(wd>24?`<text x="${a+wd/2}" y="${yy+15}" text-anchor="middle" style="fill:var(--panel);font:700 13px var(--font-body)">${wd>110?lab[1]:lab[0]}</text>`:'')};
+ o+=bar(C.h3,C.h2,yb+28,'var(--force)',['qc','응축 방열 qc'])+bar(C.h4,C.h1,yb+52,'var(--accent)',['qe','냉동효과 qe'])+bar(C.h1,C.h2,yb+52,'var(--fg)',['w','압축일 w']);
+ ph.innerHTML=o;drawParts()}
+const ro=new ResizeObserver(drawPH);ro.observe($('phf'));
+
+// 화면 갱신
+const PTXT={all:'냉매는 압축기 → 응축기 → 팽창밸브 → 증발기를 돌며, 증발기에서 냉장실의 열을 빼앗아 응축기에서 바깥으로 버려요. 계통도의 네모 고리와 선도의 사각형이 같은 자리에 같은 번호로 놓여 있어요.',
+'12':'① → ② 압축: 압축기에 들어간 일 w만큼 엔탈피가 커지고 압력과 온도가 함께 올라가요. 증발온도를 낮추거나 응축온도를 높이면 이 선이 길어져 압축일이 커져요.',
+'23':'② → ③ 응축: 압력은 그대로(수평선)이고 열 qc를 바깥으로 버려요. 점이 포화증기선을 넘으면 액이 생기기 시작하고, 포화액선을 넘으면 모두 액이 된 뒤 과냉각돼요. 점이 작고 진해지는 것을 보세요.',
+'34':'③ → ④ 팽창: 교축이라 엔탈피가 그대로여서 수직선이에요. 압력이 떨어지면 끓는점도 내려가 냉매 일부가 스스로 증발하며 증발온도까지 식어요.',
+'41':'④ → ① 증발: 압력과 온도가 일정한 채로(수평선) 냉매가 열 qe를 흡수하며 끓어요. 다 끓으면 조금 더 데워져 과열 증기가 돼요.'};
+function render(){calc();
+ for(const k of['te','tc','sh','sc'])$('s'+k).value=st[k];
+ $('ote').textContent=st.te+' ℃';$('otc').textContent=st.tc+' ℃';$('osh').textContent=st.sh+' K';$('osc').textContent=st.sc+' K';
+ $('stats').innerHTML=`<div class="stat hero"><div class="k">성적계수 COP</div><div class="v">${fmt(C.cop,2)}</div></div><div class="stat"><div class="k">냉동효과 q<sub>e</sub></div><div class="v">${fmt(C.qe,1)}<small>kJ/kg</small></div></div><div class="stat"><div class="k">압축일 w</div><div class="v">${fmt(C.w,1)}<small>kJ/kg</small></div></div><div class="stat"><div class="k">응축 방열 q<sub>c</sub></div><div class="v">${fmt(C.qc,1)}<small>kJ/kg</small></div></div><div class="stat"><div class="k">압축비 p<sub>c</sub>/p<sub>e</sub></div><div class="v">${fmt(C.pc/C.pe,2)}</div></div><div class="stat"><div class="k">토출온도 t₂</div><div class="v">${fmt(C.t2,1)}<small>℃</small></div></div>`;
+ $('carnot').textContent=`같은 온도 사이의 이상적인 한계(카르노 COP)는 ${fmt(C.carnot,2)}이고, 이 사이클은 그 ${Math.round(C.cop/C.carnot*100)}%예요.`;
+ $('mbar').style.width=Math.min(100,C.cop/C.carnot*100).toFixed(1)+'%';
+ $('calc').innerHTML=`COP = (${fmt(C.h1,1)} − ${fmt(C.h4,1)}) / (${fmt(C.h2,1)} − ${fmt(C.h1,1)}) = ${fmt(C.qe,1)} / ${fmt(C.w,1)} = <b>${fmt(C.cop,2)}</b><br>q<sub>c</sub> = q<sub>e</sub> + w = ${fmt(C.qe,1)} + ${fmt(C.w,1)} = <b>${fmt(C.qc,1)} kJ/kg</b>`;
+ const rows=[[C.sh?'① 압축기 입구 · 과열 증기':'① 압축기 입구 · 포화 증기',C.t1,C.pe,C.h1],['② 압축기 출구 · 과열 증기',C.t2,C.pc,C.h2],['③ 팽창밸브 입구 · '+(C.sc?'과냉각액':'포화액'),C.t3,C.pc,C.h3],[`④ 증발기 입구 · 습증기 x = ${fmt(C.x4,2)}`,C.t4,C.pe,C.h4]];
+ $('tb').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1],1)}</td><td>${fmt(r[2],3)}</td><td>${fmt(r[3],1)}</td></tr>`).join('');
+ $('lqc').textContent=`열 방출 ${fmt(C.qc,0)} kJ/kg`;$('lqe').textContent=`열 흡수 ${fmt(C.qe,0)} kJ/kg`;$('lw').textContent=`일 ${fmt(C.w,0)} kJ/kg`;
+ $('lhp').textContent=`고압 ${fmt(C.pc,2)} MPa · 응축 ${C.tc}℃`;$('llp').textContent=`저압 ${fmt(C.pe,3)} MPa · 증발 ${C.te}℃`;
+ const sw=v=>(1.5+v/22).toFixed(1);
+ sch.querySelectorAll('#heatC path').forEach(p=>p.setAttribute('stroke-width',sw(C.qc)));
+ sch.querySelectorAll('#heatE path').forEach(p=>p.setAttribute('stroke-width',sw(C.qe)));
+ sch.querySelectorAll('#workA path').forEach(p=>p.setAttribute('stroke-width',sw(C.w*2)));
+ for(const k of['12','23','34','41']){$('cp'+k).style.opacity=st.proc==='all'||st.proc===k?1:.3;$('s'+k).setAttribute('stroke-width',st.proc===k?12:7)}
+ $('heatC').style.opacity=st.proc==='all'||st.proc==='23'?1:.25;$('heatE').style.opacity=st.proc==='all'||st.proc==='41'?1:.25;
+ $('pinfo').textContent=PTXT[st.proc];
+ document.querySelectorAll('#procs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===st.proc)));
+ $('play').textContent=st.run?'멈추기':'흐르게 하기';
+ drawPH()}
+
+function setT(k,v){st[k]=v;if(k==='te'&&st.tc<st.te+15)st.tc=st.te+15;if(k==='tc'&&st.te>st.tc-15)st.te=st.tc-15;render()}
+for(const k of['te','tc','sh','sc'])$('s'+k).addEventListener('input',e=>setT(k,+e.target.value));
+$('spd').addEventListener('input',e=>st.spd=+e.target.value);
+$('play').addEventListener('click',()=>{st.run=!st.run;render()});
+document.querySelectorAll('#procs button').forEach(b=>b.addEventListener('click',()=>{st.proc=b.dataset.v;
+ if(st.proc!=='all'){let acc=0;for(const g of segs){if(g.k===st.proc)break;acc+=g.L}s0=acc+2}render()}));
+const PRE={base:[-10,40,5,5],fridge:[-25,40,5,3],ac:[5,45,5,5],dirty:[-10,55,5,5],lowe:[-20,40,5,5],sc10:[-10,40,5,12],sh0:[-10,40,0,5]};
+function pre(n){[st.te,st.tc,st.sh,st.sc]=PRE[n];render()}
+document.querySelectorAll('#pre button').forEach(b=>b.addEventListener('click',()=>pre(b.dataset.v)));
+
+const QS=[
+['증발온도를 −10 ℃에서 −20 ℃로 낮추면 COP는 어떻게 될까요?','lowe','COP가 <b>작아져요</b>. 저압이 낮아져 압축비가 커지므로 압축선(① → ②)이 길어져 압축일 w가 늘고, 냉동효과 q<sub>e</sub>는 조금 줄어요. 냉장고 온도를 필요 이상으로 낮추면 전기를 더 쓰는 이유예요.'],
+['응축기에 먼지가 끼어 응축온도가 40 ℃에서 55 ℃로 오르면 토출온도와 COP는?','dirty','고압이 올라가 압축비가 커지므로 <b>토출온도가 오르고 COP가 떨어져요</b>. 점 ③이 오른쪽으로 옮겨 가 냉동효과도 줄어요. 응축기 청소와 통풍이 중요한 이유예요.'],
+['팽창밸브를 지날 때 엔탈피가 변하지 않는 이유는?','base','교축 과정에서는 밖과 <b>일도 열도 주고받지 않기</b> 때문이에요. 그래서 h₃ = h₄이고 선도에서는 수직선이에요. 압력만 떨어지고, 그만큼 일부가 증발해 온도가 내려가요.'],
+['응축기에서 버리는 열 q<sub>c</sub>가 냉동효과 q<sub>e</sub>보다 큰 이유는?','base','에너지 보존 때문에 <b>q<sub>c</sub> = q<sub>e</sub> + w</b>예요. 증발기에서 흡수한 열에 압축기가 넣어 준 일까지 응축기에서 함께 버려야 해요. 선도 아래 막대에서 빨간 q<sub>c</sub>가 파란 q<sub>e</sub>와 검은 w를 합친 길이와 같은지 보세요.'],
+['과냉각도를 5 K에서 12 K로 늘리면 무엇이 좋아질까요?','sc10','점 ③과 ④가 왼쪽으로 옮겨 가 h₄가 작아지므로 <b>냉동효과가 커지고</b>, 압축일은 그대로라 COP가 올라가요. 팽창밸브에 기포가 섞인 냉매(플래시 가스)가 들어가는 것도 막아 줘요.'],
+['과열도를 0으로 두면 왜 위험할까요?','sh0','증발기 출구 냉매가 포화 증기여서, 조건이 조금만 바뀌어도 <b>액이 섞여 압축기로 들어갈 수 있어요</b>. 액은 거의 압축되지 않아 밸브와 피스톤을 망가뜨려요(액압축). 그래서 보통 5 K 안팎의 과열도를 둬요.'],
+['에어컨(증발 5 ℃)과 가정용 냉장고(증발 −25 ℃) 중 COP가 큰 쪽은?','ac','<b>에어컨</b> 쪽이 커요. 증발온도와 응축온도의 차이가 작을수록 압축비와 압축일이 작아지기 때문이에요. ‘가정용 냉장고’ 버튼도 눌러 비교해 보세요.']];
+$('qs').innerHTML=QS.map((q,i)=>`<details class="quiz"><summary>${q[0]}</summary><div class="ans">${q[2]}<div class="row" style="margin-top:8px"><button class="btn" type="button" data-q="${i}">해 보기: 조건 맞추기</button></div></div></details>`).join('');
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{pre(QS[+b.dataset.q][1]);sch.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}));
+
+let last=performance.now();
+function tick(now){const dt=Math.min(0.05,(now-last)/1000);last=now;if(st.run){s0+=dt*90*st.spd;drawParts()}requestAnimationFrame(tick)}
+render();requestAnimationFrame(tick);
+})();
+</script>
+
+<div class="mm-footer" role="contentinfo"><div class="mm-footer-top"><div><strong>기계·금속 교수학습자료</strong></div><div class="mm-pager"><a href="공조냉동 선도 실습실_v2.html">← 이전 자료</a><a href="index.html">전체 자료 목록</a></div></div><p class="mm-footer-note">실험·계산은 인터넷 없이 실행됩니다. 출처를 확인하는 외부 참고자료 링크는 인터넷 연결이 필요합니다.</p></div><style id="mm-revised-layout">
+/* 시안 일치 보정: 목록과 실험 화면의 동일한 탐색 골격 */
+.mm-page .mm-breadcrumb{margin-bottom:12px}
+.mm-page .mm-menu{margin-bottom:12px}
+.mm-page .mm-standard .lede{max-width:none}
+.mm-standard .lede{max-width:none;font-size:14px;line-height:1.65}
+.mm-page h1{font-size:clamp(25px,2.6vw,34px);margin:6px 0 8px}
+.mm-page .mm-credit{margin:5px 0 9px}
+.mm-page .mm-chrome{min-height:68px;margin-bottom:20px}
+.mm-page-tabs{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--mm-line);background:#fff;border-radius:10px;margin:0 0 18px;overflow:hidden}
+.mm-page .mm-page-tabs a{flex:1;min-width:130px;text-align:center;padding:10px 14px;color:var(--mm-muted);text-decoration:none;font-size:13px;font-weight:650;border-bottom:3px solid transparent}
+.mm-page .mm-page-tabs a:first-child{color:var(--mm-blue);border-bottom-color:var(--mm-blue);background:#f8fbff}
+.mm-page .mm-page-tabs a:hover{background:var(--mm-soft);color:var(--mm-blue)}
+@media(min-width:1100px){
+ body.mm-page:not(.mm-plc){padding-left:238px}
+ .mm-page:not(.mm-plc) .mm-chrome{margin-left:-238px}
+ .mm-page:not(.mm-plc) .mm-menu{display:none}
+ .mm-page:not(.mm-plc) .mm-rail{display:grid;gap:3px;position:fixed;left:24px;top:97px;width:184px;max-height:calc(100vh - 117px);overflow:auto;padding-right:8px;font:500 13px/1.5 var(--font-body)}
+ .mm-page .mm-rail-title{font-size:11px;font-weight:750;letter-spacing:.06em;color:var(--mm-muted);padding:5px 10px 10px}
+ .mm-page .mm-rail a{padding:8px 11px;border-radius:8px;text-decoration:none;color:var(--mm-muted);display:flex;justify-content:space-between;gap:8px}
+ .mm-page .mm-rail a:hover,.mm-page .mm-rail a[aria-current="page"]{background:var(--mm-soft);color:var(--mm-blue)}
+ .mm-page .mm-rail small{font:500 11px/1.8 var(--font-mono)}
+ .mm-page .mm-rail-foot{border-top:1px solid var(--mm-line);padding:16px 10px;margin-top:14px;font-size:11px;line-height:1.8;color:var(--mm-muted)}
+}
+@media(max-width:600px){
+ .mm-page .mm-chrome{min-height:64px}
+ .mm-page .mm-page-tabs a{min-width:90px;padding:10px 6px;font-size:12px}
+}
+@media print{.mm-page .mm-page-tabs{display:none}}
+</style><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="assets/lab.css"><script src="assets/lab.js" defer></script></body></html>
